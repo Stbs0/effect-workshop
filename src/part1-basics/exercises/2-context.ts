@@ -11,11 +11,15 @@ class Foo extends Context.Tag("Foo")<Foo, { readonly bar: string }>() {
  * `Tag` being a subtype of `Effect` is a bit too easy...
  * try to get the `Foo` service from context manually :)
  */
-
 const test1 = Effect.gen(function* () {
   const foo = { bar: "hint: look at Effect.context" };
   return foo.bar;
 }).pipe(Effect.provide(Foo.Live));
+const test1s = Effect.gen(function* () {
+  const context = yield* Effect.context<Foo>();
+  const foo = Context.get(context, Foo);
+  return foo.bar;
+});
 
 await T.testRunAssert(1, test1, { success: "imFromContext!" });
 

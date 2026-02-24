@@ -46,9 +46,9 @@ const asyncProgram = Effect.promise(() => Promise.resolve(42));
  * or reject if the effect fails
  */
 
-// Effect.runPromise(asyncProgram).then((result) => {
-// 	console.log('runPromise result', result);
-// });
+Effect.runPromise(asyncProgram).then((result) => {
+	console.log('runPromise result', result);
+});
 
 // Effect.runPromise(failedProgram).catch((error) => {
 // 	console.log('runPromise error', error);

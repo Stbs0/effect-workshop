@@ -310,6 +310,7 @@ const program3 = () => pipe(getDate(), double, toString, toUpperCase);
    * and allow for code that looks similar to the async / await syntax everyone is used to.
    */
 
+
   const gen = Effect.gen(function* () {
     const x = yield* pipe(
       Effect.succeed(5),
